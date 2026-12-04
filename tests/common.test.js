@@ -256,3 +256,12 @@ test("isTrustedSender: own pages and stashdb.org only", () => {
   assert.equal(c.isTrustedSender({ id: "{other}", url: "https://stashdb.org/" }, id, base), false);
   assert.equal(c.isTrustedSender(null, id, base), false);
 });
+
+test("releaseInfoUrl keeps only http(s) links", () => {
+  assert.equal(c.releaseInfoUrl({ infoUrl: "https://nzbgeek.info/geekseek.php?guid=abc" }), "https://nzbgeek.info/geekseek.php?guid=abc");
+  assert.equal(c.releaseInfoUrl({ infoUrl: "http://x.test/a" }), "http://x.test/a");
+  assert.equal(c.releaseInfoUrl({ infoUrl: "javascript:alert(1)" }), "");
+  assert.equal(c.releaseInfoUrl({ infoUrl: "not a url" }), "");
+  assert.equal(c.releaseInfoUrl({}), "");
+  assert.equal(c.releaseInfoUrl(null), "");
+});

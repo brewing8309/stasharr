@@ -478,6 +478,8 @@
   color: var(--sdp-mute);
 }
 .sdp-rel-meta > span { white-space: nowrap; }
+.sdp-indexer-link { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
+.sdp-indexer-link:hover { color: var(--sdp-text); text-decoration-style: solid; }
 .sdp-hits { display: inline-flex; align-items: center; gap: 6px; color: var(--sdp-soft); }
 .sdp-pips { display: inline-flex; gap: 2px; }
 .sdp-pip { width: 9px; height: 5px; border-radius: 1.5px; background: var(--sdp-off); }

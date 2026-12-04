@@ -386,6 +386,19 @@ function cleanSelectionText(text) {
     .trim();
 }
 
+// The release's page on its indexer (Prowlarr's infoUrl), or "" when it is
+// missing or not plain http(s) — it ends up as a link href in the page.
+function releaseInfoUrl(r) {
+  const raw = r && typeof r.infoUrl === "string" ? r.infoUrl.trim() : "";
+  if (!raw) return "";
+  try {
+    const u = new URL(raw);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : "";
+  } catch (e) {
+    return "";
+  }
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     formatDateYYMMDD, cleanTitle, normalizeForMatch, foldText, hayHas, releaseHay, mergeResults,
@@ -396,6 +409,6 @@ if (typeof module !== "undefined" && module.exports) {
     SIDEBAR_SCENES, sidebarPerformers, stashSceneLabel, AUTO_SEARCH_HASH, stashMarkerPattern,
     hostPattern, isCleartextRemote, isTrustedSender,
     RADAR_FIELD, localIsoDate, radarSince,
-    cleanSelectionText
+    cleanSelectionText, releaseInfoUrl
   };
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.0 — 2026-12-04
+
+- **Indexer name links to the release.** In the search results the source (e.g. NZBgeek) is a
+  link that opens the release's page on that indexer in a new tab (Prowlarr's info URL; plain
+  text when there is none).
+
 ## 1.9.0 — 2026-11-20
 
 ### Security

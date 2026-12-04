@@ -1084,7 +1084,7 @@ function buildResultRow(r, state) {
   if (typeof r.seeders === "number") meta.push(`${r.seeders} seeders`);
   else if (typeof r.grabs === "number") meta.push(`${r.grabs} grabs`);
   if (r.size) meta.push(fmtSize(r.size));
-  if (r.indexer) meta.push(r.indexer);
+  if (r.indexer) meta.push({ text: r.indexer, href: releaseInfoUrl(r) });
   if (r.protocol) meta.push(r.protocol);
   // Shown everywhere (not just Stage 3) so it can be eyeballed over time
   // without yet affecting scoring anywhere — see ageDistanceDays.
@@ -1119,7 +1119,18 @@ function buildResultRow(r, state) {
   }
   for (const bit of meta) {
     const span = document.createElement("span");
-    span.textContent = bit;
+    if (typeof bit === "object" && bit.href) {
+      const a = document.createElement("a");
+      a.className = "sdp-indexer-link";
+      a.href = bit.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = bit.text;
+      a.title = `Open this release on ${bit.text}`;
+      span.appendChild(a);
+    } else {
+      span.textContent = typeof bit === "object" ? bit.text : bit;
+    }
     metaEl.appendChild(span);
   }
 
